@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FmTacticalAssistant.Core/FmTacticalAssistant.Core.csproj" />
+    <Project Path="src/FmTacticalAssistant.Reader/FmTacticalAssistant.Reader.csproj" />
+    <Project Path="src/FmTacticalAssistant.Desktop/FmTacticalAssistant.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FmTacticalAssistant.Tests/FmTacticalAssistant.Tests.csproj" />
+  </Folder>
+</Solution>

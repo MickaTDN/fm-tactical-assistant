@@ -1,0 +1,58 @@
+name: Compilar e validar Windows
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Auditar o leitor e a licença
+        shell: pwsh
+        run: ./scripts/Audit-Reader.ps1
+
+      - name: Compilar a solução
+        run: dotnet build FmTacticalAssistant.slnx -c Release
+
+      - name: Executar verificações sintéticas
+        run: dotnet run --project tests/FmTacticalAssistant.Tests -c Release --no-build
+
+      - name: Publicar aplicação portátil para Windows x64
+        run: dotnet publish src/FmTacticalAssistant.Desktop -c Release -r win-x64 --self-contained true -o artifacts/win-x64
+
+      - name: Verificar executável publicado
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD 'artifacts/win-x64/FmTacticalAssistant.Desktop.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
+            throw 'O executável Windows x64 está em falta.'
+          }
+          $process = Start-Process -FilePath $exe -ArgumentList '--synthetic' -PassThru
+          try {
+            if ($process.WaitForExit(3000)) {
+              throw "A demonstração encerrou durante o arranque ($($process.ExitCode))."
+            }
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id }
+            $process.Dispose()
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fm-tactical-assistant-win-x64
+          path: artifacts/win-x64/
+          if-no-files-found: error
