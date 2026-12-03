@@ -19,7 +19,7 @@ A aplicação destina-se a carreiras locais de um jogador. Pesquisa de jogadores
 
 Em Windows x64, descarregue o artefacto `fm-tactical-assistant-win-x64` de uma execução bem-sucedida do GitHub Actions. Extraia a pasta completa e abra `FmTacticalAssistant.Desktop.exe`. Selecione **Dados sintéticos** para experimentar o plantel e os detalhes. A aplicação também aceita o argumento `--synthetic`.
 
-A sincronização real está bloqueada enquanto a verificação dos termos estiver pendente. Os campos ainda por homologar e os passos para a validação local estão no [guia de homologação](docs/VALIDATION.md).
+A sincronização real requer uma compilação local de homologação para uso pessoal numa carreira local individual. O artefacto da CI usa a compilação normal, com dados sintéticos. Consulte os passos e as limitações no [guia de homologação](docs/VALIDATION.md).
 
 Para compilar em Windows com o SDK .NET 10 e executar as verificações sintéticas:
 

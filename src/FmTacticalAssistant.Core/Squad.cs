@@ -29,7 +29,7 @@ public sealed record SquadSnapshot(
 
 public enum ConnectionState
 {
-    Ready, Synthetic, TermsPending, GameClosed, AccessDenied, UnsupportedBuild, Loading,
+    Ready, Synthetic, LiveReadingDisabled, GameClosed, AccessDenied, UnsupportedBuild, Loading,
     ClubNotFound, AmbiguousClub, IncompleteRead, SessionChanged, Expired, UnsupportedPlatform
 }
 

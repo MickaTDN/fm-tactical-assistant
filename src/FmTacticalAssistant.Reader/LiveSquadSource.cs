@@ -9,16 +9,20 @@ public sealed class LiveSquadSource : ISquadSource
     private static readonly TimeSpan LeaseDuration = TimeSpan.FromSeconds(30);
     private Lease? current;
 
-    // Live integration requires a recorded review of the applicable Steam and publisher terms.
-    // The distributed build has no runtime option to bypass this policy.
-    private static bool TermsPermitExternalReading => false;
+    // Explicit local build opt-in for personal testing. This does not represent publisher permission.
+    internal static bool LocalHomologationEnabled =>
+#if LOCAL_FM_HOMOLOGATION
+        true;
+#else
+        false;
+#endif
 
     public CaptureResult Capture(CancellationToken cancellationToken)
     {
         current = null;
         cancellationToken.ThrowIfCancellationRequested();
-        if (!TermsPermitExternalReading)
-            return new(ConnectionState.TermsPending);
+        if (!LocalHomologationEnabled)
+            return new(ConnectionState.LiveReadingDisabled);
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(ScanTimeout);

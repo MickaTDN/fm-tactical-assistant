@@ -2,6 +2,13 @@
   <PropertyGroup>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(LocalFmHomologation)' == 'true'">
+    <DefineConstants>$(DefineConstants);LOCAL_FM_HOMOLOGATION</DefineConstants>
+  </PropertyGroup>
+  <Target Name="RejectLocalFmHomologationInCI" BeforeTargets="PrepareForBuild"
+          Condition="'$(LocalFmHomologation)' == 'true' And ('$(GITHUB_ACTIONS)' == 'true' Or '$(ContinuousIntegrationBuild)' == 'true')">
+    <Error Text="A compilação de homologação do FM27 deve ser produzida fora da CI." />
+  </Target>
   <ItemGroup>
     <ProjectReference Include="../FmTacticalAssistant.Core/FmTacticalAssistant.Core.csproj" />
     <InternalsVisibleTo Include="FmTacticalAssistant.Tests" />

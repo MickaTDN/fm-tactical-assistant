@@ -7,7 +7,7 @@ using static FmTacticalAssistant.Reader.Fm27Fields;
 var tests = new (string Name, Action Run)[]
 {
     ("Identidade Steam e PE exata", CheckIdentity),
-    ("Bloqueio da leitura real e demonstração independente", CheckSources),
+    ("Política da compilação e demonstração independente", () => CheckSources(args.Contains("--local-homologation"))),
     ("Plantel, equipas, empréstimos e valores desconhecidos", CheckRoster),
     ("Recusa de listas parciais, ambiguidades e UIDs duplicados", CheckPartial),
     ("Invalidação após mudar a carreira ou o plantel", CheckInvalidation),
@@ -68,10 +68,15 @@ static void CheckIdentity()
         "Cabeçalho parcial");
 }
 
-static void CheckSources()
+static void CheckSources(bool expectLocalHomologation)
 {
-    var live = new LiveSquadSource().Capture(default);
-    Require(live is { State: ConnectionState.TermsPending, Snapshot: null }, "O bloqueio precede qualquer ligação");
+    Require(LiveSquadSource.LocalHomologationEnabled == expectLocalHomologation, "Política da compilação");
+    if (!expectLocalHomologation)
+    {
+        var live = new LiveSquadSource().Capture(default);
+        Require(live is { State: ConnectionState.LiveReadingDisabled, Snapshot: null },
+            "O bloqueio precede qualquer ligação");
+    }
     var synthetic = new SyntheticSquadSource().Capture(default);
     Require(synthetic is { State: ConnectionState.Synthetic, Snapshot: { IsSynthetic: true, Players.Length: 3 } },
         "Demonstração independente");

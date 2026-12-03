@@ -112,7 +112,7 @@ public partial class MainWindow : Window
     {
         ConnectionState.Ready => "Plantel lido. Valores desconhecidos são indicados nos detalhes.",
         ConnectionState.Synthetic => "Modo de demonstração · dados sintéticos.",
-        ConnectionState.TermsPending => "Sincronização bloqueada. A verificação dos termos da Steam e da editora está pendente.",
+        ConnectionState.LiveReadingDisabled => "A sincronização com o FM27 está disponível na compilação local de homologação.",
         ConnectionState.GameClosed => "O FM27 está fechado.",
         ConnectionState.AccessDenied => "O Windows recusou o acesso ao FM27.",
         ConnectionState.UnsupportedBuild => "Versão não reconhecida. É necessário o FM27 Steam 27.1.1 + 2511875.",
