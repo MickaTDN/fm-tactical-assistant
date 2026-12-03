@@ -14,3 +14,17 @@ O primeiro alvo é **Windows 11 x64, Steam, FM 27.1.1 + 2511875**. Um teste do u
 A aplicação destina-se a carreiras locais de um jogador. Pesquisa de jogadores e equipa técnica, análise de adversários, assistência durante partidas, IA local, APIs pagas e alterações ao jogo ficam fora do âmbito.
 
 [Análise de viabilidade, fontes e critérios de validação](docs/TECHNICAL_ANALYSIS.md) · [Regras permanentes do repositório](AGENTS.md)
+
+## Protótipo de plantel
+
+Em Windows x64, descarregue o artefacto `fm-tactical-assistant-win-x64` de uma execução bem-sucedida do GitHub Actions. Extraia a pasta completa e abra `FmTacticalAssistant.Desktop.exe`. Selecione **Dados sintéticos** para experimentar o plantel e os detalhes. A aplicação também aceita o argumento `--synthetic`.
+
+A sincronização real está bloqueada enquanto a verificação dos termos estiver pendente. Os campos ainda por homologar e os passos para a validação local estão no [guia de homologação](docs/VALIDATION.md).
+
+Para compilar em Windows com o SDK .NET 10 e executar as verificações sintéticas:
+
+```powershell
+dotnet build FmTacticalAssistant.slnx -c Release
+dotnet run --project tests/FmTacticalAssistant.Tests -c Release --no-build
+./scripts/Audit-Reader.ps1
+```

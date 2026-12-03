@@ -1,0 +1,55 @@
+<Window x:Class="FmTacticalAssistant.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xml:lang="pt-PT"
+        Title="FM Tactical Assistant" Width="1000" Height="680" MinWidth="760" MinHeight="460"
+        Background="#F4F7F5" Foreground="#162C26" FontFamily="Segoe UI" FontSize="14">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel LastChildFill="True" Margin="0,0,0,14">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="SyntheticButton" Content="Dados sintéticos" Padding="12,7" Margin="0,0,8,0"
+                        Click="LoadSynthetic" />
+                <Button x:Name="SyncButton" Content="Sincronizar com FM27" Padding="12,7"
+                        Background="#CDE9DC" Click="Synchronize" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Plantel" FontSize="28" FontWeight="SemiBold" />
+                <TextBlock x:Name="ClubText" Text="Sem clube selecionado" FontSize="16" />
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock x:Name="StatusText" Grid.Row="1" Text="Sem ligação ao FM27." TextWrapping="Wrap"
+                   Margin="0,0,0,14" AutomationProperties.LiveSetting="Polite" />
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <DataGrid x:Name="Roster" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                      SelectionMode="Single" AlternatingRowBackground="#EFF5F1" GridLinesVisibility="Horizontal"
+                      AutomationProperties.Name="Plantel" SelectionChanged="SelectPlayer">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="UID" Binding="{Binding Uid}" />
+                    <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="*" MinWidth="100" />
+                    <DataGridTextColumn Header="Idade" Binding="{Binding Age}" />
+                    <DataGridTextColumn Header="Equipa" Binding="{Binding Team}" />
+                    <DataGridTextColumn Header="Empréstimo" Binding="{Binding Loan}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <Border Grid.Column="2" Padding="14" Background="White" BorderBrush="#CDDAD2" BorderThickness="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="PlayerDetails" Text="Selecione um jogador para ver os detalhes."
+                               TextWrapping="Wrap" AutomationProperties.Name="Detalhes do jogador" />
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
